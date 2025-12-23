@@ -59,5 +59,4 @@ def eight_neighbor_upscaling(path: str):
 
     # 3: saving
     new_img = Image.fromarray(new_pixels.astype("uint8"), "RGB")
-    new_img.putdata([tuple(pixel) for pixel in new_pixels.reshape(-1, 3)])
-    new_img.save("assets/upscaled (eight neighbor).png")
+    new_img.save(f"assets/upscaled (eight neighbor).png")

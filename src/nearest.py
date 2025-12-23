@@ -22,5 +22,4 @@ def nearest_upscaling(path: str):
                 new_pixels[pos] = pixel
 
     new_img = Image.fromarray(new_pixels.astype("uint8"), "RGB")
-    new_img.putdata([tuple(pixel) for pixel in new_pixels.reshape(-1, 3)])
-    new_img.save("assets/upscaled (nearest).png")
+    new_img.save(f"assets/upscaled (nearest).png")

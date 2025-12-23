@@ -1,9 +1,12 @@
-# Basic Upscaling/Resampling
+# Basic Custom Upscaling/Resampling
 
 > I implemented a basic idea that came to my mind and learnt more about a few upscaling techniques
-> 
-> ![](assets/idea.png)
-> (To average surrounding colors in empty areas)
+
+> Average surrounding colors in empty areas to upscale:
+> ![](assets/idea1.png)
+
+> Average few boxes and fit them into one box to downscale:
+> ![](assets/idea2.png)
 
 
 ### A few results
@@ -11,10 +14,14 @@
 > 
 > ![Original](assets/original.png)
 
-> Eight Neighbor Averaging `95x95`
+> Eight Neighbor Averaging Upscaling `95x95`
 > 
 > ![Eight Neighbor Averaging](assets/upscaled%20(eight%20neighbor).png)
 
-> Nearest Neighbor / Duplication `96x96`
+> Nearest Neighbor / Duplication Upscaling `96x96`
 > 
 > ![Nearest Neighbor / Duplication](assets/upscaled%20(nearest).png)
+
+> Box Filtering Downscaling `45x45`
+>
+> ![Box Filtering Downscaling](assets/downscaled.png)
