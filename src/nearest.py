@@ -5,7 +5,7 @@ import numpy as np
 def nearest_upscaling(path: str):
     img = Image.open(path).convert("RGB")
     w, h = img.size
-    pixels = img.load()
+    pixels = np.array(img).astype(np.uint8)
     if pixels is None:
         raise Exception("Image is empty")
     new_w, new_h = w * 2, h * 2
@@ -13,7 +13,7 @@ def nearest_upscaling(path: str):
 
     for y in range(h):
         for x in range(w):
-            pixel = pixels[x, y]
+            pixel = pixels[y, x]
             # print('Old', y, x)
             new_y, new_x = y * 2, x * 2
             new_positions = [(new_y, new_x), (new_y, new_x + 1), (new_y + 1, new_x), (new_y + 1, new_x + 1)]

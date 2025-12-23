@@ -5,7 +5,7 @@ import numpy as np
 def eight_neighbor_upscaling(path: str):
     img = Image.open(path).convert("RGB")
     w, h = img.size
-    pixels = img.load()
+    pixels = np.array(img).astype(np.uint8)
     if pixels is None:
         raise Exception("Image is empty")
     new_w, new_h = w * 2 - 1, h * 2 - 1
@@ -14,7 +14,7 @@ def eight_neighbor_upscaling(path: str):
     # 1: copying to new bigger array
     for y in range(h):
         for x in range(w):
-            pixel = pixels[x, y]
+            pixel = pixels[y, x]
             new_y, new_x = y * 2, x * 2
             new_pixels[new_y, new_x] = pixel
 
